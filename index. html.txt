@@ -1,0 +1,2511 @@
+
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0F766E">
+    <title>ປຶ້ມບັນຊີ & ຄະແນນສະສົມ (Crisp Mint Offline)</title>
+    <style>
+        /* =====================================================================
+           1. THEME TOKENS: CRISP MINT (#F2F7F5), DEEP TEAL (#0F766E / #134E4A),
+              AMBER ACCENT (#D97706), DEEP CHARCOAL INK (#111827)
+              100% OFFLINE — ZERO EXTERNAL FONT / CSS / JS / IMAGE REQUESTS
+           ===================================================================== */
+        :root {
+            --mint-bg: #f2f7f5;
+            --mint-alt: #e6efec;
+            --surface: #ffffff;
+
+            --teal: #0f766e;
+            --teal-dark: #134e4a;
+            --teal-soft: #e6f4f1;
+            --teal-line: #99d5cc;
+
+            --amber: #d97706;
+            --amber-dark: #b45309;
+            --amber-soft: #fef3c7;
+            --amber-line: #fcd34d;
+
+            --ink: #111827;
+            --ink-sub: #4b5563;
+            --ink-muted: #6b7280;
+
+            --danger: #dc2626;
+            --danger-soft: #fee2e2;
+            --danger-line: #fca5a5;
+
+            --border: #d8e4e0;
+            --border-strong: #bfd1cb;
+
+            --r-sm: 10px;
+            --r-md: 14px;
+            --r-lg: 18px;
+            --r-pill: 9999px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: "Noto Sans Lao", "Phetsarath OT", "Saysettha OT", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--mint-bg);
+            color: var(--ink);
+            line-height: 1.5;
+            padding-bottom: 44px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 540px;
+            margin: 0 auto;
+            padding: 0 14px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* =====================================================================
+           2. CLEAN COMPACT TOP HEADER & SEGMENTED SUMMARY STRIP
+           ===================================================================== */
+        .top-banner {
+            background: var(--teal-dark);
+            color: #ffffff;
+            padding: 13px 0;
+            border-bottom: 3px solid var(--teal);
+        }
+
+        .banner-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .brand-cluster {
+            display: flex;
+            align-items: center;
+            min-width: 0;
+        }
+
+        .brand-title-line {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            flex-wrap: wrap;
+        }
+
+        .brand-title {
+            font-size: 15px;
+            font-weight: 800;
+            color: #ffffff;
+        }
+
+        .offline-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 10px;
+            font-weight: 700;
+            color: #ccfbf1;
+            background: rgba(15, 118, 110, 0.55);
+            border: 1px solid rgba(153, 213, 204, 0.45);
+            padding: 1px 7px;
+            border-radius: var(--r-pill);
+        }
+
+        .offline-led {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #2dd4bf;
+        }
+
+        .quick-alert-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: var(--amber);
+            color: #ffffff;
+            border: none;
+            padding: 7px 12px;
+            border-radius: var(--r-pill);
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: transform 0.12s, background 0.15s;
+        }
+
+        .quick-alert-btn.has-alerts {
+            background: #16a34a;
+        }
+
+        .quick-alert-btn:active {
+            transform: scale(0.95);
+        }
+
+        .back-pill-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            padding: 7px 13px;
+            border-radius: var(--r-pill);
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .back-pill-btn:active {
+            background: rgba(255, 255, 255, 0.24);
+        }
+
+        .sub-meta {
+            text-align: right;
+            min-width: 0;
+        }
+
+        .sub-meta h2 {
+            font-size: 14px;
+            font-weight: 800;
+            color: #ffffff;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .sub-meta span {
+            display: block;
+            font-size: 11px;
+            color: #ccfbf1;
+        }
+
+        /* Segmented 2-Cell Summary Strip (Attached, Crisp, Zero Clutter) */
+        .segmented-summary {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--r-md);
+            margin-top: 12px;
+            margin-bottom: 12px;
+            overflow: hidden;
+        }
+
+        .seg-cell {
+            padding: 11px 13px;
+            cursor: pointer;
+            transition: background 0.12s;
+        }
+
+        .seg-cell:first-child {
+            border-right: 1px solid var(--border);
+        }
+
+        .seg-cell:active {
+            background: var(--mint-bg);
+        }
+
+        .seg-label {
+            display: block;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--ink-sub);
+            margin-bottom: 2px;
+        }
+
+        .seg-value {
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--ink);
+        }
+
+        /* Smooth Horizontal Scrolling Marquee Banner (100% Offline CSS Animation) */
+        .marquee-strip {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--teal);
+            border-radius: var(--r-md);
+            padding: 8px 10px;
+            margin-bottom: 12px;
+        }
+
+        .marquee-badge {
+            background: var(--teal-soft);
+            color: var(--teal-dark);
+            border: 1px solid var(--teal-line);
+            font-size: 10px;
+            font-weight: 800;
+            padding: 3px 8px;
+            border-radius: var(--r-pill);
+            flex-shrink: 0;
+        }
+
+        .marquee-viewport {
+            position: relative;
+            flex: 1;
+            min-width: 0;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        .marquee-track {
+            display: inline-block;
+            padding-left: 100%;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--ink);
+            animation: marqueeScroll 22s linear infinite;
+            will-change: transform;
+        }
+
+        .marquee-track.is-paused {
+            animation-play-state: paused;
+        }
+
+        @keyframes marqueeScroll {
+            0% {
+                transform: translate3d(0, 0, 0);
+            }
+            100% {
+                transform: translate3d(-100%, 0, 0);
+            }
+        }
+
+        .marquee-controls {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            flex-shrink: 0;
+        }
+
+        .marquee-mini-btn {
+            border: 1px solid var(--border-strong);
+            background: var(--mint-bg);
+            color: var(--ink);
+            border-radius: 7px;
+            padding: 3px 7px;
+            font-size: 10px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .marquee-mini-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* =====================================================================
+           3. DEDICATED ENTRY BANNER & GROUPED MENU CARDS
+           ===================================================================== */
+        .page-view {
+            padding-top: 2px;
+            animation: viewFade 0.15s ease-out;
+        }
+
+        @keyframes viewFade {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .add-entry-bar {
+            width: 100%;
+            background: var(--teal);
+            color: #ffffff;
+            border: none;
+            border-radius: var(--r-md);
+            padding: 13px 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            text-align: left;
+            cursor: pointer;
+            margin-bottom: 12px;
+            transition: transform 0.12s, background 0.15s;
+        }
+
+        .add-entry-bar:active {
+            transform: scale(0.98);
+            background: var(--teal-dark);
+        }
+
+        .add-entry-left {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .add-plus-box {
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
+            background: rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        .add-entry-title {
+            font-size: 14px;
+            font-weight: 800;
+        }
+
+        .add-entry-sub {
+            font-size: 11px;
+            color: #ccfbf1;
+        }
+
+        /* Grouped Menu Card Stack */
+        .menu-group {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--r-lg);
+            margin-bottom: 12px;
+            overflow: hidden;
+        }
+
+        .menu-group-toggle {
+            width: 100%;
+            background: var(--mint-alt);
+            border: none;
+            padding: 12px 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            cursor: pointer;
+            text-align: left;
+        }
+
+        .group-title-wrap {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .group-title-text {
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--ink);
+        }
+
+        .group-pill {
+            font-size: 10px;
+            font-weight: 800;
+            padding: 2px 8px;
+            border-radius: var(--r-pill);
+            background: var(--surface);
+            color: var(--teal-dark);
+            border: 1px solid var(--border-strong);
+        }
+
+        .group-chevron {
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--ink-sub);
+            transition: transform 0.2s ease;
+        }
+
+        .menu-group.is-collapsed .group-chevron {
+            transform: rotate(-90deg);
+        }
+
+        .menu-group-body {
+            border-top: 1px solid var(--border);
+        }
+
+        .menu-group.is-collapsed .menu-group-body {
+            display: none;
+        }
+
+        .menu-link-row {
+            width: 100%;
+            background: var(--surface);
+            border: none;
+            border-bottom: 1px solid var(--border);
+            padding: 12px 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            text-align: left;
+            cursor: pointer;
+            transition: background 0.12s;
+        }
+
+        .menu-link-row:last-child {
+            border-bottom: none;
+        }
+
+        .menu-link-row:active {
+            background: var(--mint-bg);
+        }
+
+        .menu-link-title {
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--ink);
+        }
+
+        .menu-link-sub {
+            font-size: 11px;
+            color: var(--ink-sub);
+        }
+
+        .menu-link-right {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            flex-shrink: 0;
+        }
+
+        .badge-metric {
+            font-size: 11px;
+            font-weight: 800;
+            padding: 3px 9px;
+            border-radius: var(--r-pill);
+            background: var(--mint-bg);
+            color: var(--ink);
+            border: 1px solid var(--border);
+        }
+
+        .badge-metric.teal {
+            background: var(--teal-soft);
+            color: var(--teal-dark);
+            border-color: var(--teal-line);
+        }
+
+        .badge-metric.amber {
+            background: var(--amber-soft);
+            color: var(--amber-dark);
+            border-color: var(--amber-line);
+        }
+
+        /* =====================================================================
+           4. CLEAN LIST VIEWS (NO ADD FORMS INSIDE LIST VIEWS)
+           ===================================================================== */
+        .list-banner {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--teal);
+            border-radius: var(--r-md);
+            padding: 12px 14px;
+            margin-top: 12px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .list-banner.amber {
+            border-left-color: var(--amber);
+        }
+
+        .list-banner small {
+            display: block;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--ink-sub);
+        }
+
+        .list-banner strong {
+            font-size: 17px;
+            font-weight: 800;
+        }
+
+        .toolbar-row {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 10px 12px;
+            border-radius: var(--r-sm);
+            border: 1px solid var(--border-strong);
+            background: var(--surface);
+            font-size: 13px;
+            color: var(--ink);
+            outline: none;
+        }
+
+        .search-input:focus {
+            border-color: var(--teal);
+        }
+
+        .filter-dropdown {
+            padding: 0 10px;
+            border-radius: var(--r-sm);
+            border: 1px solid var(--border-strong);
+            background: var(--surface);
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--ink);
+            outline: none;
+        }
+
+        .item-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--r-md);
+            padding: 13px 14px;
+            margin-bottom: 10px;
+        }
+
+        .item-card.is-ready {
+            border-color: var(--teal-line);
+            background: #f7fcfa;
+        }
+
+        .item-card.is-settled {
+            background: var(--mint-alt);
+            opacity: 0.85;
+        }
+
+        .item-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .tag-chip {
+            display: inline-block;
+            font-size: 10px;
+            font-weight: 800;
+            padding: 2px 8px;
+            border-radius: 6px;
+            margin-bottom: 4px;
+        }
+
+        .tag-teal {
+            background: var(--teal-soft);
+            color: var(--teal-dark);
+            border: 1px solid var(--teal-line);
+        }
+
+        .tag-amber {
+            background: var(--amber-soft);
+            color: var(--amber-dark);
+            border: 1px solid var(--amber-line);
+        }
+
+        .tag-neutral {
+            background: var(--mint-bg);
+            color: var(--ink-sub);
+            border: 1px solid var(--border);
+        }
+
+        .item-name {
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--ink);
+        }
+
+        .item-phone {
+            font-size: 12px;
+            color: var(--ink-sub);
+        }
+
+        .item-stat {
+            text-align: right;
+            flex-shrink: 0;
+        }
+
+        .item-stat small {
+            display: block;
+            font-size: 10px;
+            color: var(--ink-muted);
+        }
+
+        .item-stat strong {
+            font-size: 15px;
+            font-weight: 800;
+        }
+
+        .progress-panel {
+            margin-top: 9px;
+            background: var(--mint-bg);
+            border-radius: 8px;
+            padding: 8px 10px;
+        }
+
+        .progress-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--ink-sub);
+            margin-bottom: 5px;
+        }
+
+        .progress-rail {
+            height: 7px;
+            background: var(--border);
+            border-radius: var(--r-pill);
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: var(--amber);
+            border-radius: var(--r-pill);
+            transition: width 0.22s ease;
+        }
+
+        .progress-bar.complete {
+            background: var(--teal);
+        }
+
+        .remark-box {
+            margin-top: 8px;
+            padding: 7px 10px;
+            background: var(--mint-bg);
+            border-left: 3px solid var(--teal);
+            border-radius: 0 7px 7px 0;
+            font-size: 12px;
+            color: var(--ink-sub);
+        }
+
+        .item-footer {
+            margin-top: 10px;
+            padding-top: 9px;
+            border-top: 1px dashed var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .item-date {
+            font-size: 10px;
+            color: var(--ink-muted);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+
+        .act-btn {
+            padding: 6px 10px;
+            border-radius: 8px;
+            border: 1px solid var(--border-strong);
+            background: var(--surface);
+            color: var(--ink);
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+        }
+
+        .act-btn:active {
+            transform: scale(0.95);
+        }
+
+        .act-btn.primary {
+            background: var(--teal);
+            border-color: var(--teal);
+            color: #ffffff;
+        }
+
+        .act-btn.accent {
+            background: var(--amber);
+            border-color: var(--amber);
+            color: #ffffff;
+        }
+
+        .act-btn.danger {
+            background: var(--danger-soft);
+            border-color: var(--danger-line);
+            color: var(--danger);
+        }
+
+        /* =====================================================================
+           5. DEDICATED NEW ENTRY VIEW & BACKUP VIEW
+           ===================================================================== */
+        .mode-switcher {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            background: var(--mint-alt);
+            border: 1px solid var(--border);
+            padding: 4px;
+            border-radius: var(--r-md);
+            margin-top: 12px;
+            margin-bottom: 12px;
+        }
+
+        .mode-btn {
+            padding: 10px;
+            border: none;
+            border-radius: 10px;
+            background: transparent;
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--ink-sub);
+            cursor: pointer;
+        }
+
+        .mode-btn.active {
+            background: var(--surface);
+            color: var(--teal-dark);
+            box-shadow: 0 1px 3px rgba(17, 24, 39, 0.08);
+        }
+
+        .form-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--r-lg);
+            padding: 16px;
+        }
+
+        .field {
+            margin-bottom: 13px;
+        }
+
+        .field label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--ink-sub);
+            margin-bottom: 5px;
+        }
+
+        .field input,
+        .field select {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: var(--r-sm);
+            border: 1px solid var(--border-strong);
+            background: var(--mint-bg);
+            font-size: 14px;
+            color: var(--ink);
+            outline: none;
+        }
+
+        .field input:focus,
+        .field select:focus {
+            border-color: var(--teal);
+            background: #ffffff;
+        }
+
+        .choice-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .choice-tile input {
+            display: none;
+        }
+
+        .choice-tile span {
+            display: block;
+            padding: 10px 8px;
+            border-radius: var(--r-sm);
+            border: 1.5px solid var(--border);
+            background: var(--mint-bg);
+            text-align: center;
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--ink-sub);
+            cursor: pointer;
+        }
+
+        .choice-tile input:checked + span {
+            border-color: var(--teal);
+            background: var(--teal-soft);
+            color: var(--teal-dark);
+        }
+
+        .quick-add-chips {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-top: 7px;
+        }
+
+        .chip-btn {
+            padding: 5px 10px;
+            border-radius: 8px;
+            border: 1px solid var(--border-strong);
+            background: var(--surface);
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--ink);
+            cursor: pointer;
+        }
+
+        .save-btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: var(--r-md);
+            background: var(--teal);
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+            margin-top: 4px;
+        }
+
+        .save-btn.amber {
+            background: var(--amber);
+        }
+
+        .save-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* =====================================================================
+           6. DIALOGS, EMPTY STATE & TOAST
+           ===================================================================== */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(17, 24, 39, 0.55);
+            z-index: 60;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .modal-card {
+            background: var(--surface);
+            width: 100%;
+            max-width: 390px;
+            border-radius: var(--r-lg);
+            padding: 18px;
+            max-height: 85vh;
+            overflow-y: auto;
+            border: 1px solid var(--border);
+        }
+
+        .modal-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .modal-head h3 {
+            font-size: 15px;
+            font-weight: 800;
+        }
+
+        .close-circle {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: none;
+            background: var(--mint-alt);
+            color: var(--ink);
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .empty-state {
+            background: var(--surface);
+            border: 1px dashed var(--border-strong);
+            border-radius: var(--r-md);
+            padding: 28px 16px;
+            text-align: center;
+            color: var(--ink-muted);
+            font-size: 13px;
+        }
+
+        .toast-banner {
+            position: fixed;
+            bottom: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--teal-dark);
+            color: #ffffff;
+            padding: 9px 16px;
+            border-radius: var(--r-pill);
+            font-size: 12px;
+            font-weight: 700;
+            z-index: 70;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            white-space: nowrap;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- =====================================================================
+         TOP HEADER BANNER (HOME vs SUB-VIEW)
+         ===================================================================== -->
+    <header class="top-banner">
+        <div class="container">
+            <!-- Home Header -->
+            <div id="header-home" class="banner-row">
+                <div class="brand-cluster">
+                    <div class="brand-title-line">
+                        <span class="brand-title">ປຶ້ມບັນຊີ & ສະສົມແຕ້ມ</span>
+                        <span class="offline-pill">
+                            <span class="offline-led"></span>
+                            <span>Offline 100%</span>
+                        </span>
+                    </div>
+                </div>
+
+                <button id="top-alert-btn" class="quick-alert-btn" onclick="navigateTo('alerts')">
+                    <span>🔔 ຄົບເປົ້າ:</span>
+                    <span id="top-ready-count">0</span>
+                </button>
+            </div>
+
+            <!-- Sub-view Header -->
+            <div id="header-sub" class="banner-row hidden">
+                <button class="back-pill-btn" onclick="navigateTo('home')">
+                    <span>← ກັບໜ້າເມນູ</span>
+                </button>
+                <div class="sub-meta">
+                    <h2 id="sub-view-title">ຫົວຂໍ້</h2>
+                    <span id="sub-view-sub">ລາຍລະອຽດ</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         MAIN CONTENT AREA
+         ===================================================================== -->
+    <main class="container">
+
+        <!-- =================================================================
+             VIEW 1: HOME MENU (SEGMENTED SUMMARY + SEPARATE ENTRY + GROUPS)
+             ================================================================= -->
+        <section id="view-home" class="page-view">
+
+            <!-- Clean 2-Cell Segmented Summary -->
+            <div class="segmented-summary">
+                <div class="seg-cell" onclick="navigateTo('debt', 'all')">
+                    <span class="seg-label">ໜີ້ຄ້າງຊຳລະລວມ</span>
+                    <span class="seg-value" id="sum-total-debt" style="color:var(--danger);">0 ກີບ</span>
+                </div>
+                <div class="seg-cell" onclick="navigateTo('alerts')">
+                    <span class="seg-label">ລູກຄ້າຄົບເປົ້າແຕ້ມ</span>
+                    <span class="seg-value" id="sum-ready-customers" style="color:var(--teal);">0 ຄົນ</span>
+                </div>
+            </div>
+
+            <!-- Smooth Scrolling Marquee Ticker -->
+            <div class="marquee-strip" aria-label="ຂໍ້ຄວາມເລື່ອນແຈ້ງເຕື່ອນ">
+                <span class="marquee-badge">📢 ແຈ້ງເຕື່ອນ</span>
+                <div class="marquee-viewport">
+                    <div id="marquee-track-text" class="marquee-track">ກຳລັງໂຫຼດຂໍ້ຄວາມເລື່ອນ...</div>
+                </div>
+                <div class="marquee-controls">
+                    <button type="button" id="marquee-toggle-btn" class="marquee-mini-btn" onclick="toggleMarqueePause()" title="ຢຸດ / ເລື່ອນຕໍ່">⏸</button>
+                    <button type="button" class="marquee-mini-btn" onclick="openMarqueeEditor()" title="ແກ້ໄຂຂໍ້ຄວາມເລື່ອນ">✎</button>
+                </div>
+            </div>
+
+            <!-- Dedicated New Entry Menu Button -->
+            <button class="add-entry-bar" onclick="navigateTo('record')">
+                <div class="add-entry-left">
+                    <div class="add-plus-box">➕</div>
+                    <div>
+                        <div class="add-entry-title">ບັນທຶກຂໍ້ມູນໃໝ່</div>
+                        <div class="add-entry-sub">ຈົດໜີ້ໃໝ່ ຫຼື ເພີ່ມຄະແນນສະສົມ & ກຳນົດເປົ້າຄະແນນ</div>
+                    </div>
+                </div>
+                <span style="font-size:15px; font-weight:800;">➔</span>
+            </button>
+
+            <!-- GROUP 1: 💸 ບັນທຶກຄົນຕິດໜີ້ -->
+            <div id="group-debt" class="menu-group">
+                <button class="menu-group-toggle" onclick="toggleMenuGroup('group-debt')">
+                    <div class="group-title-wrap">
+                        <span>💸</span>
+                        <span class="group-title-text">ບັນທຶກຄົນຕິດໜີ້</span>
+                        <span class="group-pill" id="grp-debt-badge">0 ລາຍການ</span>
+                    </div>
+                    <span class="group-chevron">▼</span>
+                </button>
+                <div class="menu-group-body">
+                    <button class="menu-link-row" onclick="navigateTo('debt', 'game')">
+                        <div>
+                            <div class="menu-link-title">🎮 ຕິດໜີ້ເຕີມເກມ</div>
+                            <div class="menu-link-sub">ເບິ່ງລາຍຊື່ຄົນຕິດໜີ້ເຕີມເກມ</div>
+                        </div>
+                        <div class="menu-link-right">
+                            <span class="badge-metric teal" id="m-debt-game">0 ກີບ</span>
+                            <span>›</span>
+                        </div>
+                    </button>
+
+                    <button class="menu-link-row" onclick="navigateTo('debt', 'topup')">
+                        <div>
+                            <div class="menu-link-title">📱 ຕິດໜີ້ເຕີມບັດ</div>
+                            <div class="menu-link-sub">ເບິ່ງລາຍຊື່ຄົນຕິດໜີ້ເຕີມບັດ</div>
+                        </div>
+                        <div class="menu-link-right">
+                            <span class="badge-metric teal" id="m-debt-topup">0 ກີບ</span>
+                            <span>›</span>
+                        </div>
+                    </button>
+
+                    <button class="menu-link-row" onclick="navigateTo('debt', 'all')">
+                        <div>
+                            <div class="menu-link-title">📋 ຕິດໜີ້ທັງໝົດ</div>
+                            <div class="menu-link-sub">ເບິ່ງລາຍການຕິດໜີ້ທັງໝົດ</div>
+                        </div>
+                        <div class="menu-link-right">
+                            <span class="badge-metric" id="m-debt-all">0 ກີບ</span>
+                            <span>›</span>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- GROUP 2: ⭐ ຄະແນນສະສົມລູກຄ້າ -->
+            <div id="group-points" class="menu-group">
+                <button class="menu-group-toggle" onclick="toggleMenuGroup('group-points')">
+                    <div class="group-title-wrap">
+                        <span>⭐</span>
+                        <span class="group-title-text">ຄະແນນສະສົມລູກຄ້າ</span>
+                        <span class="group-pill" id="grp-pts-badge">0 ຄົນ</span>
+                    </div>
+                    <span class="group-chevron">▼</span>
+                </button>
+                <div class="menu-group-body">
+                    <button class="menu-link-row" onclick="navigateTo('points', 'lottery')">
+                        <div>
+                            <div class="menu-link-title">🎟️ ສະສົມຊື້ເລກ</div>
+                            <div class="menu-link-sub">ຄະແນນສະສົມຊື້ເລກ</div>
+                        </div>
+                        <div class="menu-link-right">
+                            <span class="badge-metric amber" id="m-pts-lottery">0 ແຕ້ມ</span>
+                            <span>›</span>
+                        </div>
+                    </button>
+
+                    <button class="menu-link-row" onclick="navigateTo('points', 'ltc5')">
+                        <div>
+                            <div class="menu-link-title">🔴 ເຕີມບັດ ຫຼັກ 5</div>
+                            <div class="menu-link-sub">ຄະແນນເຕີມບັດ ຫຼັກ 5</div>
+                        </div>
+                        <div class="menu-link-right">
+                            <span class="badge-metric amber" id="m-pts-ltc5">0 ແຕ້ມ</span>
+                            <span>›</span>
+                        </div>
+                    </button>
+
+                    <button class="menu-link-row" onclick="navigateTo('points', 'unitel9')">
+                        <div>
+                            <div class="menu-link-title">🟠 ເຕີມບັດ ຫຼັກ 9</div>
+                            <div class="menu-link-sub">ຄະແນນເຕີມບັດ ຫຼັກ 9</div>
+                        </div>
+                        <div class="menu-link-right">
+                            <span class="badge-metric amber" id="m-pts-unitel9">0 ແຕ້ມ</span>
+                            <span>›</span>
+                        </div>
+                    </button>
+
+                    <button class="menu-link-row" onclick="navigateTo('points', 'tplus7')">
+                        <div>
+                            <div class="menu-link-title">🟡 ເຕີມບັດ ຫຼັກ 7</div>
+                            <div class="menu-link-sub">ຄະແນນເຕີມບັດ ຫຼັກ 7</div>
+                        </div>
+                        <div class="menu-link-right">
+                            <span class="badge-metric amber" id="m-pts-tplus7">0 ແຕ້ມ</span>
+                            <span>›</span>
+                        </div>
+                    </button>
+
+                    <button class="menu-link-row" onclick="navigateTo('points', 'all')">
+                        <div>
+                            <div class="menu-link-title">👥 ສະມາຊິກທັງໝົດ</div>
+                            <div class="menu-link-sub">ລວມຄະແນນ & ກຳນົດເປົ້າຄະແນນແຕ່ລະຄົນ</div>
+                        </div>
+                        <div class="menu-link-right">
+                            <span class="badge-metric" id="m-pts-all">0 ຄົນ</span>
+                            <span>›</span>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- GROUP 3: 🔔 ແຈ້ງເຕື່ອນ ແລະ ຈັດການຂໍ້ມູນ -->
+            <div id="group-tools" class="menu-group">
+                <button class="menu-group-toggle" onclick="toggleMenuGroup('group-tools')">
+                    <div class="group-title-wrap">
+                        <span>🔔</span>
+                        <span class="group-title-text">ແຈ້ງເຕື່ອນ ແລະ ຈັດການຂໍ້ມູນ</span>
+                    </div>
+                    <span class="group-chevron">▼</span>
+                </button>
+                <div class="menu-group-body">
+                    <button class="menu-link-row" onclick="navigateTo('alerts')">
+                        <div>
+                            <div class="menu-link-title">🔔 ແຈ້ງເຕື່ອນຄົບຄະແນນ</div>
+                            <div class="menu-link-sub">ລູກຄ້າທີ່ຄະແນນຮອດເປົ້າທີ່ກຳນົດໄວ້</div>
+                        </div>
+                        <div class="menu-link-right">
+                            <span class="badge-metric teal" id="m-alerts-ready">0 ຄົນ</span>
+                            <span>›</span>
+                        </div>
+                    </button>
+
+                    <button class="menu-link-row" onclick="navigateTo('backup')">
+                        <div>
+                            <div class="menu-link-title">💾 ສຳຮອງ ແລະ ນຳເຂົ້າຂໍ້ມູນ</div>
+                            <div class="menu-link-sub">Export/Import JSON ຫຼື ລ້າງຂໍ້ມູນ (Offline)</div>
+                        </div>
+                        <div class="menu-link-right">
+                            <span>›</span>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- =================================================================
+             VIEW 2: ALERTS VIEW ("🔔 ແຈ້ງເຕື່ອນຄົບຄະແນນ")
+             ================================================================= -->
+        <section id="view-alerts" class="page-view hidden">
+            <div class="list-banner">
+                <div>
+                    <small>ລູກຄ້າທີ່ຄະແນນຮອດ / ເກີນເປົ້າ</small>
+                    <strong id="alert-banner-count" style="color:var(--teal);">0 ຄົນ</strong>
+                </div>
+                <span class="badge-metric" id="alert-banner-total">ທັງໝົດ 0 ຄົນ</span>
+            </div>
+
+            <div class="toolbar-row">
+                <input type="text" id="alert-search" class="search-input" oninput="renderAlertsList()" placeholder="ຄົ້ນຫາຊື່ລູກຄ້າ ຫຼື ເບີໂທ...">
+                <select id="alert-filter" class="filter-dropdown" onchange="renderAlertsList()">
+                    <option value="reached">ຄົບເປົ້າແລ້ວ</option>
+                    <option value="all">ທັງໝົດ</option>
+                </select>
+            </div>
+
+            <div id="alert-list-container"></div>
+        </section>
+
+        <!-- =================================================================
+             VIEW 3: DEBT LIST VIEW (CLEAN LIST — NO ADD FORM INSIDE)
+             ================================================================= -->
+        <section id="view-debt" class="page-view hidden">
+            <div class="list-banner">
+                <div>
+                    <small id="debt-banner-label">ຍອດຄ້າງຊຳລະ</small>
+                    <strong id="debt-banner-total" style="color:var(--danger);">0 ກີບ</strong>
+                </div>
+                <span class="badge-metric" id="debt-banner-count">0 ລາຍການ</span>
+            </div>
+
+            <div class="toolbar-row">
+                <input type="text" id="debt-search" class="search-input" oninput="renderDebtList()" placeholder="ຄົ້ນຫາຊື່, ເບີໂທ, ໝາຍເຫດ...">
+                <select id="debt-status-filter" class="filter-dropdown" onchange="renderDebtList()">
+                    <option value="unpaid">ຄ້າງຊຳລະ</option>
+                    <option value="all">ທັງໝົດ</option>
+                    <option value="paid">ຈ່າຍແລ້ວ</option>
+                </select>
+            </div>
+
+            <div id="debt-list-container"></div>
+        </section>
+
+        <!-- =================================================================
+             VIEW 4: LOYALTY POINTS LIST VIEW (CLEAN LIST — NO ADD FORM INSIDE)
+             ================================================================= -->
+        <section id="view-points" class="page-view hidden">
+            <div class="list-banner amber">
+                <div>
+                    <small id="pts-banner-label">ຄະແນນສະສົມ</small>
+                    <strong id="pts-banner-total" style="color:var(--amber-dark);">0 ແຕ້ມ</strong>
+                </div>
+                <span class="badge-metric" id="pts-banner-count">0 ຄົນ</span>
+            </div>
+
+            <div class="toolbar-row">
+                <input type="text" id="pts-search" class="search-input" oninput="renderPointsList()" placeholder="ຄົ້ນຫາຊື່ລູກຄ້າ ຫຼື ເບີໂທ...">
+                <select id="pts-goal-filter" class="filter-dropdown" onchange="renderPointsList()">
+                    <option value="all">ທັງໝົດ</option>
+                    <option value="reached">ຄົບເປົ້າແລ້ວ</option>
+                </select>
+            </div>
+
+            <div id="pts-list-container"></div>
+        </section>
+
+        <!-- =================================================================
+             VIEW 5: DEDICATED NEW ENTRY VIEW ("➕ ບັນທຶກຂໍ້ມູນໃໝ່")
+             ================================================================= -->
+        <section id="view-record" class="page-view hidden">
+            <div class="mode-switcher">
+                <button id="mode-btn-debt" class="mode-btn active" onclick="switchRecordMode('debt')">💸 ຈົດໜີ້ໃໝ່</button>
+                <button id="mode-btn-pts" class="mode-btn" onclick="switchRecordMode('points')">⭐ ເພີ່ມຄະແນນສະສົມ</button>
+            </div>
+
+            <!-- Debt Form -->
+            <div id="panel-form-debt" class="form-card">
+                <form onsubmit="handleAddDebt(event)">
+                    <div class="field">
+                        <label>ຊື່ລູກຄ້າ *</label>
+                        <input type="text" id="inp-d-name" required placeholder="ຕົວຢ່າງ: ທ້າວ ບຸນມີ">
+                    </div>
+
+                    <div class="field">
+                        <label>ເບີໂທ</label>
+                        <input type="tel" id="inp-d-phone" placeholder="020 xxxx xxxx">
+                    </div>
+
+                    <div class="field">
+                        <label>ເລືອກປະເພດຕິດໜີ້ *</label>
+                        <div class="choice-grid">
+                            <label class="choice-tile">
+                                <input type="radio" name="dType" value="game" checked>
+                                <span>🎮 ຕິດໜີ້ເຕີມເກມ</span>
+                            </label>
+                            <label class="choice-tile">
+                                <input type="radio" name="dType" value="topup">
+                                <span>📱 ຕິດໜີ້ເຕີມບັດ</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label>ຈຳນວນເງິນ (ກີບ) *</label>
+                        <input type="number" id="inp-d-amount" required min="500" step="500" placeholder="0" style="font-size:17px; font-weight:800; color:var(--danger);">
+                        <div class="quick-add-chips">
+                            <button type="button" class="chip-btn" onclick="addNumberToField('inp-d-amount', 5000)">+5,000</button>
+                            <button type="button" class="chip-btn" onclick="addNumberToField('inp-d-amount', 10000)">+10,000</button>
+                            <button type="button" class="chip-btn" onclick="addNumberToField('inp-d-amount', 20000)">+20,000</button>
+                            <button type="button" class="chip-btn" onclick="addNumberToField('inp-d-amount', 50000)">+50,000</button>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label>ໝາຍເຫດ (ເຊັ່ນ: ເຕີມເກມ / ບັດເຕີມເງິນ)</label>
+                        <input type="text" id="inp-d-note" placeholder="ເຊັ່ນ: ເຕີມເກມ ROV, ບັດເຕີມເງິນ ຫຼັກ 5">
+                    </div>
+
+                    <button type="submit" class="save-btn">💾 ບັນທຶກລາຍການຕິດໜີ້</button>
+                </form>
+            </div>
+
+            <!-- Loyalty Points Form -->
+            <div id="panel-form-pts" class="form-card hidden">
+                <form onsubmit="handleAddPoints(event)">
+                    <div class="field">
+                        <label>ຊື່ລູກຄ້າ * (ບວກຄະແນນເຂົ້າກັນອັດຕະໂນມັດຖ້າຊື່/ເບີກົງກັນ)</label>
+                        <input type="text" id="inp-p-name" required list="customer-suggestions" placeholder="ພິມຊື່ລູກຄ້າ...">
+                        <datalist id="customer-suggestions"></datalist>
+                    </div>
+
+                    <div class="field">
+                        <label>ເບີໂທລູກຄ້າ</label>
+                        <input type="tel" id="inp-p-phone" placeholder="020 xxxx xxxx">
+                    </div>
+
+                    <div class="field">
+                        <label>ເລືອກໝວດສະສົມ *</label>
+                        <div class="choice-grid">
+                            <label class="choice-tile">
+                                <input type="radio" name="pCat" value="lottery" checked>
+                                <span>🎟️ ສະສົມຊື້ເລກ</span>
+                            </label>
+                            <label class="choice-tile">
+                                <input type="radio" name="pCat" value="ltc5">
+                                <span>🔴 ເຕີມບັດ ຫຼັກ 5</span>
+                            </label>
+                            <label class="choice-tile">
+                                <input type="radio" name="pCat" value="unitel9">
+                                <span>🟠 ເຕີມບັດ ຫຼັກ 9</span>
+                            </label>
+                            <label class="choice-tile">
+                                <input type="radio" name="pCat" value="tplus7">
+                                <span>🟡 ເຕີມບັດ ຫຼັກ 7</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label>ຈຳນວນຄະແນນທີ່ເພີ່ມ *</label>
+                        <input type="number" id="inp-p-qty" required min="1" placeholder="0" style="font-size:17px; font-weight:800; color:var(--teal);">
+                        <div class="quick-add-chips">
+                            <button type="button" class="chip-btn" onclick="addNumberToField('inp-p-qty', 1)">+1 ແຕ້ມ</button>
+                            <button type="button" class="chip-btn" onclick="addNumberToField('inp-p-qty', 2)">+2 ແຕ້ມ</button>
+                            <button type="button" class="chip-btn" onclick="addNumberToField('inp-p-qty', 5)">+5 ແຕ້ມ</button>
+                            <button type="button" class="chip-btn" onclick="addNumberToField('inp-p-qty', 10)">+10 ແຕ້ມ</button>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label>ເປົ້າຄະແນນຄົບຂອງລູກຄ້າຄົນນີ້ (ແຕ້ມ)</label>
+                        <input type="number" id="inp-p-target" min="1" placeholder="ກຳນົດເອງໄດ້ ເຊັ່ນ 10, 20, 50 (ຄ່າເລີ່ມຕົ້ນ 20)">
+                    </div>
+
+                    <div class="field">
+                        <label>ໝາຍເຫດ</label>
+                        <input type="text" id="inp-p-note" placeholder="ເຊັ່ນ: ຊື້ເລກງວດນີ້, ເຕີມບັດ">
+                    </div>
+
+                    <button type="submit" class="save-btn amber">⭐ ບັນທຶກຄະແນນສະສົມ</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             VIEW 6: BACKUP & RESTORE ("💾 ສຳຮອງ ແລະ ນຳເຂົ້າຂໍ້ມູນ")
+             ================================================================= -->
+        <section id="view-backup" class="page-view hidden">
+            <div class="form-card" style="margin-top:12px;">
+                <h3 style="font-size:15px; font-weight:800; margin-bottom:6px;">💾 ສຳຮອງ ແລະ ນຳເຂົ້າຂໍ້ມູນ (Offline 100%)</h3>
+                <p style="font-size:12px; color:var(--ink-sub); margin-bottom:14px;">
+                    ຂໍ້ມູນຖືກເກັບໄວ້ໃນເຄື່ອງຂອງທ່ານໂດຍບໍ່ໃຊ້ອິນເຕີເນັດ. ທ່ານສາມາດສົ່ງອອກໄຟລ໌ .JSON ສຳຮອງ, ນຳເຂົ້າກູ້ຄືນ ຫຼື ລ້າງຂໍ້ມູນໄດ້.
+                </p>
+                <div style="display:flex; flex-direction:column; gap:9px;">
+                    <button class="save-btn" onclick="exportBackupJson()">⬇️ ດາວໂຫຼດໄຟລ໌ສຳຮອງ (.JSON)</button>
+                    <input type="file" id="import-json-input" accept=".json" class="hidden" onchange="importBackupJson(event)">
+                    <button class="act-btn" style="justify-content:center; padding:11px; font-size:13px;" onclick="document.getElementById('import-json-input').click()">⬆️ ນຳເຂົ້າໄຟລ໌ສຳຮອງ (.JSON)</button>
+                    <hr style="border:none; border-top:1px solid var(--border); margin:4px 0;">
+                    <button class="act-btn danger" style="justify-content:center; padding:10px; font-size:12px;" onclick="confirmResetAll()">🗑️ ລ້າງຂໍ້ມູນທັງໝົດ</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =====================================================================
+         MODALS: PAY DEBT, EDIT TARGET, REDEEM POINTS, CONFIRM
+         ===================================================================== -->
+    <div id="modal-pay" class="modal-overlay hidden">
+        <div class="modal-card">
+            <div class="modal-head">
+                <h3>💰 ຈ່າຍໜີ້</h3>
+                <button class="close-circle" onclick="hideModal('modal-pay')">✕</button>
+            </div>
+            <div class="remark-box" style="margin-bottom:12px;">
+                <div>ລູກຄ້າ: <strong id="pay-cust-name"></strong></div>
+                <div>ຍອດຄ້າງຊຳລະ: <strong id="pay-cust-rem" style="color:var(--danger);"></strong></div>
+            </div>
+            <form onsubmit="confirmPayDebt(event)">
+                <input type="hidden" id="pay-record-id">
+                <div class="field">
+                    <label>ຈຳນວນເງິນທີ່ຈ່າຍ (ກີບ)</label>
+                    <input type="number" id="pay-amount-val" required min="1" style="font-size:17px; font-weight:800; color:var(--teal);">
+                </div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                    <button type="button" class="act-btn" style="justify-content:center; padding:10px;" onclick="setPayFull()">✓ ຈ່າຍຄົບທັງໝົດ</button>
+                    <button type="submit" class="act-btn primary" style="justify-content:center; padding:10px;">ບັນທຶກການຈ່າຍ</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="modal-target" class="modal-overlay hidden">
+        <div class="modal-card">
+            <div class="modal-head">
+                <h3>🎯 ປ່ຽນເປົ້າຄະແນນຄົບ</h3>
+                <button class="close-circle" onclick="hideModal('modal-target')">✕</button>
+            </div>
+            <div class="remark-box" style="margin-bottom:12px;">
+                <div>ລູກຄ້າ: <strong id="target-cust-name"></strong></div>
+                <div>ຄະແນນປັດຈຸບັນ: <strong id="target-cust-cur" style="color:var(--amber-dark);">0 ແຕ້ມ</strong></div>
+            </div>
+            <form onsubmit="confirmUpdateTarget(event)">
+                <input type="hidden" id="target-cust-id">
+                <div class="field">
+                    <label>ກຳນົດເປົ້າຄະແນນຄົບ (ແຕ້ມ) *</label>
+                    <input type="number" id="target-input-val" required min="1" style="font-size:17px; font-weight:800; color:var(--teal);">
+                    <div class="quick-add-chips">
+                        <button type="button" class="chip-btn" onclick="document.getElementById('target-input-val').value=10">10</button>
+                        <button type="button" class="chip-btn" onclick="document.getElementById('target-input-val').value=20">20</button>
+                        <button type="button" class="chip-btn" onclick="document.getElementById('target-input-val').value=30">30</button>
+                        <button type="button" class="chip-btn" onclick="document.getElementById('target-input-val').value=50">50</button>
+                    </div>
+                </div>
+                <button type="submit" class="save-btn">✓ ບັນທຶກເປົ້າຄະແນນ</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="modal-redeem" class="modal-overlay hidden">
+        <div class="modal-card">
+            <div class="modal-head">
+                <h3>🎁 ແລກຄະແນນສະສົມ</h3>
+                <button class="close-circle" onclick="hideModal('modal-redeem')">✕</button>
+            </div>
+            <div class="remark-box" style="margin-bottom:12px;">
+                ລູກຄ້າ: <strong id="redeem-cust-name"></strong>
+            </div>
+            <form onsubmit="confirmRedeemPoints(event)">
+                <input type="hidden" id="redeem-cust-id">
+                <div class="field">
+                    <label>ໝວດຄະແນນທີ່ແລກ</label>
+                    <select id="redeem-cat-select"></select>
+                </div>
+                <div class="field">
+                    <label>ຈຳນວນແຕ້ມທີ່ແລກ *</label>
+                    <input type="number" id="redeem-qty-val" required min="1" placeholder="0" style="font-size:16px; font-weight:800;">
+                </div>
+                <div class="field">
+                    <label>ໝາຍເຫດການແລກ</label>
+                    <input type="text" id="redeem-note-val" placeholder="ເຊັ່ນ: ແລກບັດເຕີມເງິນ 10,000 ກີບ">
+                </div>
+                <button type="submit" class="save-btn amber">🎁 ຢືນຢັນແລກແຕ້ມ</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="modal-confirm" class="modal-overlay hidden">
+        <div class="modal-card" style="max-width:320px; text-align:center;">
+            <div style="font-size:26px; margin-bottom:6px;">⚠️</div>
+            <h3 id="confirm-title" style="font-size:15px; margin-bottom:5px;">ຢືນຢັນ?</h3>
+            <p id="confirm-desc" style="font-size:12px; color:var(--ink-sub); margin-bottom:14px;"></p>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                <button class="act-btn" style="justify-content:center; padding:10px;" onclick="hideModal('modal-confirm')">ຍົກເລີກ</button>
+                <button id="confirm-yes-btn" class="act-btn danger" style="justify-content:center; padding:10px; background:var(--danger); color:#ffffff;">ຢືນຢັນ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Custom Marquee Text -->
+    <div id="modal-marquee" class="modal-overlay hidden">
+        <div class="modal-card">
+            <div class="modal-head">
+                <h3>📢 ຕັ້ງຄ່າຂໍ້ຄວາມເລື່ອນ</h3>
+                <button class="close-circle" onclick="hideModal('modal-marquee')">✕</button>
+            </div>
+            <form onsubmit="saveCustomMarquee(event)">
+                <div class="field">
+                    <label>ຂໍ້ຄວາມເລື່ອນເພີ່ມເຕີມ (ປ່ອຍຫວ່າງໄວ້ເພື່ອໃຊ້ຂໍ້ຄວາມອັດຕະໂນມັດຈາກຂໍ້ມູນສົດ)</label>
+                    <input type="text" id="inp-custom-marquee" placeholder="ຕົວຢ່າງ: ຢ່າລືມທວງໜີ້ເຕີມເກມ & ເຕີມບັດ • ແຈ້ງລູກຄ້າຄົບເປົ້າແຕ້ມ">
+                </div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                    <button type="button" class="act-btn" style="justify-content:center; padding:10px;" onclick="resetAutoMarquee()">↺ ໃຊ້ອັດຕະໂນມັດ</button>
+                    <button type="submit" class="act-btn primary" style="justify-content:center; padding:10px;">✓ ບັນທຶກ</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="toast-bar" class="toast-banner hidden">✓ ສຳເລັດ</div>
+
+    <!-- =====================================================================
+         100% OFFLINE APPLICATION LOGIC
+         ===================================================================== -->
+    <script>
+        const STORAGE_DEBTS_KEY = 'mint_ledger_debts_v1';
+        const STORAGE_LOYALTY_KEY = 'mint_ledger_loyalty_v1';
+        const STORAGE_MARQUEE_KEY = 'mint_ledger_custom_marquee_v1';
+
+        let debtRecords = [];
+        let loyaltyRecords = [];
+        let customMarqueeText = '';
+        let isMarqueePaused = false;
+
+        let currentDebtCategory = 'all';
+        let currentPtsCategory = 'all';
+
+        const CATEGORY_META = {
+            lottery: { label: 'ສະສົມຊື້ເລກ', short: 'ຊື້ເລກ', icon: '🎟️' },
+            ltc5:    { label: 'ເຕີມບັດ ຫຼັກ 5', short: 'ຫຼັກ 5', icon: '🔴' },
+            unitel9: { label: 'ເຕີມບັດ ຫຼັກ 9', short: 'ຫຼັກ 9', icon: '🟠' },
+            tplus7:  { label: 'ເຕີມບັດ ຫຼັກ 7', short: 'ຫຼັກ 7', icon: '🟡' }
+        };
+
+        window.onload = function() {
+            loadInitialData();
+            navigateTo('home');
+        };
+
+        function loadInitialData() {
+            const rawD = localStorage.getItem(STORAGE_DEBTS_KEY);
+            const rawL = localStorage.getItem(STORAGE_LOYALTY_KEY);
+
+            if (rawD === null && rawL === null) {
+                debtRecords = [
+                    {
+                        id: 'd_101',
+                        category: 'game',
+                        name: 'ທ້າວ ບຸນມີ',
+                        phone: '020 5512 3456',
+                        amount: 85000,
+                        paid: 0,
+                        note: 'ເຕີມເກມ Free Fire 500 ໄດມອນ',
+                        createdAt: new Date(Date.now() - 3600000).toISOString()
+                    },
+                    {
+                        id: 'd_102',
+                        category: 'topup',
+                        name: 'ນາງ ຄຳຫຼ້າ',
+                        phone: '020 9988 7766',
+                        amount: 50000,
+                        paid: 20000,
+                        note: 'ບັດເຕີມເງິນ ຫຼັກ 9',
+                        createdAt: new Date(Date.now() - 86400000).toISOString()
+                    },
+                    {
+                        id: 'd_103',
+                        category: 'game',
+                        name: 'ທ້າວ ອາເລັກ',
+                        phone: '020 7722 4411',
+                        amount: 120000,
+                        paid: 0,
+                        note: 'ເຕີມເກມ ROV ຄູປອງ',
+                        createdAt: new Date(Date.now() - 172800000).toISOString()
+                    }
+                ];
+
+                loyaltyRecords = [
+                    {
+                        id: 'l_201',
+                        name: 'ນາງ ຄຳຫຼ້າ',
+                        phone: '020 9988 7766',
+                        targetPoints: 20,
+                        points: { lottery: 12, ltc5: 4, unitel9: 6, tplus7: 0 },
+                        note: 'ລູກຄ້າປະຈຳຊື້ເລກ ແລະ ເຕີມບັດ',
+                        updatedAt: new Date().toISOString()
+                    },
+                    {
+                        id: 'l_202',
+                        name: 'ອ້າຍ ສົມພອນ',
+                        phone: '020 5544 3322',
+                        targetPoints: 25,
+                        points: { lottery: 6, ltc5: 8, unitel9: 4, tplus7: 3 },
+                        note: 'ສະສົມບັດເຕີມເງິນ',
+                        updatedAt: new Date().toISOString()
+                    },
+                    {
+                        id: 'l_203',
+                        name: 'ນາງ ແສງຈັນ',
+                        phone: '020 7890 1234',
+                        targetPoints: 15,
+                        points: { lottery: 10, ltc5: 0, unitel9: 5, tplus7: 3 },
+                        note: 'ຄົບເປົ້າລໍຖ້າແລກແຕ້ມ',
+                        updatedAt: new Date().toISOString()
+                    }
+                ];
+                persistAll();
+            } else {
+                try {
+                    debtRecords = rawD ? JSON.parse(rawD) : [];
+                    loyaltyRecords = rawL ? JSON.parse(rawL) : [];
+                } catch (err) {
+                    debtRecords = [];
+                    loyaltyRecords = [];
+                }
+            }
+            customMarqueeText = localStorage.getItem(STORAGE_MARQUEE_KEY) || '';
+        }
+
+        function persistAll() {
+            localStorage.setItem(STORAGE_DEBTS_KEY, JSON.stringify(debtRecords));
+            localStorage.setItem(STORAGE_LOYALTY_KEY, JSON.stringify(loyaltyRecords));
+        }
+
+        // =====================================================================
+        // LOYALTY & GOAL HELPERS
+        // =====================================================================
+        function getTotalPoints(cust) {
+            const p = cust.points || {};
+            return (p.lottery || 0) + (p.ltc5 || 0) + (p.unitel9 || 0) + (p.tplus7 || 0);
+        }
+
+        function getCustomerGoal(cust) {
+            const g = parseInt(cust.targetPoints, 10);
+            return (!isNaN(g) && g > 0) ? g : 20;
+        }
+
+        function isGoalReached(cust) {
+            return getTotalPoints(cust) >= getCustomerGoal(cust);
+        }
+
+        // =====================================================================
+        // COLLAPSIBLE MENU GROUP HANDLER
+        // =====================================================================
+        function toggleMenuGroup(groupId) {
+            const grp = document.getElementById(groupId);
+            if (grp) grp.classList.toggle('is-collapsed');
+        }
+
+        // =====================================================================
+        // VIEW ROUTER
+        // =====================================================================
+        function navigateTo(viewName, subParam = 'all') {
+            ['view-home', 'view-alerts', 'view-debt', 'view-points', 'view-record', 'view-backup']
+                .forEach(id => document.getElementById(id).classList.add('hidden'));
+
+            const hHome = document.getElementById('header-home');
+            const hSub = document.getElementById('header-sub');
+
+            if (viewName === 'home') {
+                hHome.classList.remove('hidden');
+                hSub.classList.add('hidden');
+                document.getElementById('view-home').classList.remove('hidden');
+                renderHomeDashboard();
+            } else {
+                hHome.classList.add('hidden');
+                hSub.classList.remove('hidden');
+
+                if (viewName === 'alerts') {
+                    document.getElementById('sub-view-title').textContent = '🔔 ແຈ້ງເຕື່ອນຄົບຄະແນນ';
+                    document.getElementById('sub-view-sub').textContent = 'ລູກຄ້າຄົບເປົ້າທີ່ກຳນົດ';
+                    document.getElementById('alert-search').value = '';
+                    document.getElementById('view-alerts').classList.remove('hidden');
+                    renderAlertsList();
+                } else if (viewName === 'debt') {
+                    currentDebtCategory = subParam;
+                    const dTitles = {
+                        game: ['🎮 ຕິດໜີ້ເຕີມເກມ', 'ລາຍຊື່ຕິດໜີ້ເຕີມເກມ'],
+                        topup: ['📱 ຕິດໜີ້ເຕີມບັດ', 'ລາຍຊື່ຕິດໜີ້ເຕີມບັດ'],
+                        all: ['📋 ຕິດໜີ້ທັງໝົດ', 'ລວມລາຍການຕິດໜີ້']
+                    };
+                    document.getElementById('sub-view-title').textContent = dTitles[subParam][0];
+                    document.getElementById('sub-view-sub').textContent = dTitles[subParam][1];
+                    document.getElementById('debt-search').value = '';
+                    document.getElementById('view-debt').classList.remove('hidden');
+                    renderDebtList();
+                } else if (viewName === 'points') {
+                    currentPtsCategory = subParam;
+                    const pTitles = {
+                        lottery: ['🎟️ ສະສົມຊື້ເລກ', 'ຄະແນນສະສົມຊື້ເລກ'],
+                        ltc5: ['🔴 ເຕີມບັດ ຫຼັກ 5', 'ຄະແນນເຕີມບັດ ຫຼັກ 5'],
+                        unitel9: ['🟠 ເຕີມບັດ ຫຼັກ 9', 'ຄະແນນເຕີມບັດ ຫຼັກ 9'],
+                        tplus7: ['🟡 ເຕີມບັດ ຫຼັກ 7', 'ຄະແນນເຕີມບັດ ຫຼັກ 7'],
+                        all: ['👥 ສະມາຊິກທັງໝົດ', 'ຄະແນນ & ເປົ້າແຕ້ມ']
+                    };
+                    document.getElementById('sub-view-title').textContent = pTitles[subParam][0];
+                    document.getElementById('sub-view-sub').textContent = pTitles[subParam][1];
+                    document.getElementById('pts-search').value = '';
+                    document.getElementById('view-points').classList.remove('hidden');
+                    renderPointsList();
+                } else if (viewName === 'record') {
+                    document.getElementById('sub-view-title').textContent = '➕ ບັນທຶກຂໍ້ມູນໃໝ່';
+                    document.getElementById('sub-view-sub').textContent = 'ຈົດໜີ້ ຫຼື ເພີ່ມຄະແນນ';
+                    document.getElementById('view-record').classList.remove('hidden');
+                    fillCustomerDatalist();
+                } else if (viewName === 'backup') {
+                    document.getElementById('sub-view-title').textContent = '💾 ສຳຮອງ ແລະ ນຳເຂົ້າ';
+                    document.getElementById('sub-view-sub').textContent = 'ຈັດການໄຟລ໌ Offline';
+                    document.getElementById('view-backup').classList.remove('hidden');
+                }
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // =====================================================================
+        // HOME DASHBOARD METRICS
+        // =====================================================================
+        function renderHomeDashboard() {
+            let totalUnpaid = 0, gameUnpaid = 0, topupUnpaid = 0, activeDebtCount = 0;
+            debtRecords.forEach(d => {
+                const rem = d.amount - (d.paid || 0);
+                if (rem > 0) {
+                    totalUnpaid += rem;
+                    activeDebtCount++;
+                    if (d.category === 'game') gameUnpaid += rem;
+                    if (d.category === 'topup') topupUnpaid += rem;
+                }
+            });
+
+            const readyCustomers = loyaltyRecords.filter(isGoalReached);
+            const readyCount = readyCustomers.length;
+
+            document.getElementById('sum-total-debt').textContent = formatKip(totalUnpaid);
+            document.getElementById('sum-ready-customers').textContent = `${readyCount} ຄົນ`;
+            document.getElementById('top-ready-count').textContent = readyCount;
+
+            const topAlertBtn = document.getElementById('top-alert-btn');
+            if (readyCount > 0) {
+                topAlertBtn.classList.add('has-alerts');
+            } else {
+                topAlertBtn.classList.remove('has-alerts');
+            }
+
+            document.getElementById('grp-debt-badge').textContent = `${activeDebtCount} ລາຍການ`;
+            document.getElementById('m-debt-game').textContent = formatKip(gameUnpaid);
+            document.getElementById('m-debt-topup').textContent = formatKip(topupUnpaid);
+            document.getElementById('m-debt-all').textContent = formatKip(totalUnpaid);
+
+            let lotSum = 0, c5Sum = 0, c9Sum = 0, c7Sum = 0;
+            loyaltyRecords.forEach(c => {
+                const p = c.points || {};
+                lotSum += (p.lottery || 0);
+                c5Sum += (p.ltc5 || 0);
+                c9Sum += (p.unitel9 || 0);
+                c7Sum += (p.tplus7 || 0);
+            });
+
+            document.getElementById('grp-pts-badge').textContent = `${loyaltyRecords.length} ຄົນ`;
+            document.getElementById('m-pts-lottery').textContent = `${lotSum.toLocaleString()} ແຕ້ມ`;
+            document.getElementById('m-pts-ltc5').textContent = `${c5Sum.toLocaleString()} ແຕ້ມ`;
+            document.getElementById('m-pts-unitel9').textContent = `${c9Sum.toLocaleString()} ແຕ້ມ`;
+            document.getElementById('m-pts-tplus7').textContent = `${c7Sum.toLocaleString()} ແຕ້ມ`;
+            document.getElementById('m-pts-all').textContent = `${loyaltyRecords.length} ຄົນ`;
+
+            document.getElementById('m-alerts-ready').textContent = `${readyCount} ຄົນ`;
+
+            updateMarqueeTicker({
+                totalUnpaid,
+                gameUnpaid,
+                topupUnpaid,
+                activeDebtCount,
+                readyCustomers,
+                lotSum,
+                c5Sum,
+                c9Sum,
+                c7Sum
+            });
+        }
+
+        function updateMarqueeTicker(stats) {
+            const track = document.getElementById('marquee-track-text');
+            if (!track) return;
+
+            if (customMarqueeText && customMarqueeText.trim() !== '') {
+                track.textContent = customMarqueeText.trim();
+                return;
+            }
+
+            const readyNames = (stats.readyCustomers || []).map(c => `${c.name} (${getTotalPoints(c)}/${getCustomerGoal(c)})`);
+            const readyPart = readyNames.length > 0
+                ? `🔔 ລູກຄ້າຄົບເປົ້າແຕ້ມ ${readyNames.length} ຄົນ: ${readyNames.join(', ')}`
+                : `🔔 ຍັງບໍ່ມີລູກຄ້າຄົບເປົ້າແຕ້ມ`;
+
+            const parts = [
+                `💸 ໜີ້ຄ້າງຊຳລະລວມ ${formatKip(stats.totalUnpaid)} (${stats.activeDebtCount} ລາຍການ) • 🎮 ເຕີມເກມ ${formatKip(stats.gameUnpaid)} • 📱 ເຕີມບັດ ${formatKip(stats.topupUnpaid)}`,
+                readyPart,
+                `⭐ ຄະແນນສະສົມ: 🎟️ ຊື້ເລກ ${stats.lotSum} ແຕ້ມ • 🔴 ຫຼັກ 5: ${stats.c5Sum} • 🟠 ຫຼັກ 9: ${stats.c9Sum} • 🟡 ຫຼັກ 7: ${stats.c7Sum}`
+            ];
+
+            track.textContent = parts.join('   ✦   ');
+        }
+
+        function toggleMarqueePause() {
+            const track = document.getElementById('marquee-track-text');
+            const btn = document.getElementById('marquee-toggle-btn');
+            if (!track || !btn) return;
+
+            isMarqueePaused = !isMarqueePaused;
+            if (isMarqueePaused) {
+                track.classList.add('is-paused');
+                btn.textContent = '▶';
+            } else {
+                track.classList.remove('is-paused');
+                btn.textContent = '⏸';
+            }
+        }
+
+        function openMarqueeEditor() {
+            document.getElementById('inp-custom-marquee').value = customMarqueeText || '';
+            showModal('modal-marquee');
+        }
+
+        function saveCustomMarquee(e) {
+            e.preventDefault();
+            customMarqueeText = document.getElementById('inp-custom-marquee').value.trim();
+            localStorage.setItem(STORAGE_MARQUEE_KEY, customMarqueeText);
+            hideModal('modal-marquee');
+            renderHomeDashboard();
+            showToast('📢 ບັນທຶກຂໍ້ຄວາມເລື່ອນແລ້ວ');
+        }
+
+        function resetAutoMarquee() {
+            customMarqueeText = '';
+            localStorage.removeItem(STORAGE_MARQUEE_KEY);
+            document.getElementById('inp-custom-marquee').value = '';
+            hideModal('modal-marquee');
+            renderHomeDashboard();
+            showToast('↺ ກັບໄປໃຊ້ຂໍ້ຄວາມເລື່ອນອັດຕະໂນມັດ');
+        }
+
+        // =====================================================================
+        // ALERTS LIST VIEW ("🔔 ແຈ້ງເຕື່ອນຄົບຄະແນນ")
+        // =====================================================================
+        function renderAlertsList() {
+            const query = document.getElementById('alert-search').value.toLowerCase().trim();
+            const mode = document.getElementById('alert-filter').value;
+            const box = document.getElementById('alert-list-container');
+
+            const reached = loyaltyRecords.filter(isGoalReached);
+            document.getElementById('alert-banner-count').textContent = `${reached.length} ຄົນ`;
+            document.getElementById('alert-banner-total').textContent = `ທັງໝົດ ${loyaltyRecords.length} ຄົນ`;
+
+            const list = loyaltyRecords.filter(c => {
+                const matchTxt = !query || c.name.toLowerCase().includes(query) || (c.phone && c.phone.includes(query));
+                if (!matchTxt) return false;
+                if (mode === 'reached') return isGoalReached(c);
+                return true;
+            });
+
+            if (list.length === 0) {
+                box.innerHTML = `<div class="empty-state">ບໍ່ມີລູກຄ້າທີ່ຄົບເປົ້າໃນຕອນນີ້ (ສາມາດເລືອກ "ທັງໝົດ" ເພື່ອຕັ້ງເປົ້າຄະແນນໄດ້)</div>`;
+                return;
+            }
+
+            box.innerHTML = list.map(c => {
+                const cur = getTotalPoints(c);
+                const goal = getCustomerGoal(c);
+                const hit = cur >= goal;
+                const pct = Math.min(100, Math.round((cur / goal) * 100));
+
+                return `
+                <div class="item-card ${hit ? 'is-ready' : ''}">
+                    <div class="item-top">
+                        <div>
+                            ${hit
+                                ? `<span class="tag-chip tag-teal">🔔 ຄົບເປົ້າແລ້ວ (+${Math.max(0, cur - goal)} ແຕ້ມ)</span>`
+                                : `<span class="tag-chip tag-amber">⏳ ຍັງຂາດ ${Math.max(0, goal - cur)} ແຕ້ມ</span>`
+                            }
+                            <div class="item-name">${escapeHtml(c.name)}</div>
+                            ${c.phone ? `<div class="item-phone">📞 ${escapeHtml(c.phone)}</div>` : ''}
+                        </div>
+                        <div class="item-stat">
+                            <small>ຄະແນນ / ເປົ້າ</small>
+                            <strong style="color:${hit ? 'var(--teal)' : 'var(--amber-dark)'};">${cur} / ${goal}</strong>
+                        </div>
+                    </div>
+
+                    <div class="progress-panel">
+                        <div class="progress-meta">
+                            <span>ຄວາມຄືບໜ້າເປົ້າຄະແນນ</span>
+                            <span>${pct}%</span>
+                        </div>
+                        <div class="progress-rail">
+                            <div class="progress-bar ${hit ? 'complete' : ''}" style="width:${pct}%"></div>
+                        </div>
+                    </div>
+
+                    <div class="item-footer">
+                        <button class="act-btn" onclick="openGoalModal('${c.id}')">🎯 ປ່ຽນເປົ້າ (${goal})</button>
+                        <div class="btn-group">
+                            <button class="act-btn primary" onclick="copyCustomerAlert('${c.id}')">📋 ແຈ້ງເຕື່ອນ</button>
+                            <button class="act-btn accent" onclick="openRedeemModal('${c.id}', 'lottery')">🎁 ແລກແຕ້ມ</button>
+                        </div>
+                    </div>
+                </div>
+                `;
+            }).join('');
+        }
+
+        function copyCustomerAlert(custId) {
+            const c = loyaltyRecords.find(x => x.id === custId);
+            if (!c) return;
+            const cur = getTotalPoints(c);
+            const goal = getCustomerGoal(c);
+            const msg = `ສະບາຍດີ ${c.name}, ຄະແນນສະສົມຂອງທ່ານຄົບ ${cur} ແຕ້ມ (ເປົ້າໝາຍ ${goal} ແຕ້ມ) ແລ້ວ! ສາມາດມາແລກຂອງລາງວັນໄດ້ເລີຍ 🙏`;
+            copyToClipboard(msg);
+            showToast('📋 ຄັດລອກຂໍ້ຄວາມແຈ້ງເຕື່ອນພາສາລາວແລ້ວ');
+        }
+
+        // =====================================================================
+        // DEBT LIST VIEW (CLEAN LIST — NO ADD FORM INSIDE)
+        // =====================================================================
+        function renderDebtList() {
+            const query = document.getElementById('debt-search').value.toLowerCase().trim();
+            const status = document.getElementById('debt-status-filter').value;
+            const box = document.getElementById('debt-list-container');
+
+            let catRemTotal = 0, catOpenItems = 0;
+            debtRecords.forEach(d => {
+                if (currentDebtCategory === 'all' || d.category === currentDebtCategory) {
+                    const rem = d.amount - (d.paid || 0);
+                    if (rem > 0) {
+                        catRemTotal += rem;
+                        catOpenItems++;
+                    }
+                }
+            });
+
+            const bannerTitleMap = {
+                game: 'ຍອດຄ້າງຊຳລະ (ຕິດໜີ້ເຕີມເກມ)',
+                topup: 'ຍອດຄ້າງຊຳລະ (ຕິດໜີ້ເຕີມບັດ)',
+                all: 'ຍອດຄ້າງຊຳລະທັງໝົດ'
+            };
+            document.getElementById('debt-banner-label').textContent = bannerTitleMap[currentDebtCategory];
+            document.getElementById('debt-banner-total').textContent = formatKip(catRemTotal);
+            document.getElementById('debt-banner-count').textContent = `${catOpenItems} ລາຍການ`;
+
+            const filtered = debtRecords.filter(d => {
+                const matchCat = currentDebtCategory === 'all' || d.category === currentDebtCategory;
+                const rem = d.amount - (d.paid || 0);
+                const matchSt = status === 'all' || (status === 'unpaid' && rem > 0) || (status === 'paid' && rem <= 0);
+                const matchTxt = !query ||
+                    d.name.toLowerCase().includes(query) ||
+                    (d.phone && d.phone.includes(query)) ||
+                    (d.note && d.note.toLowerCase().includes(query));
+                return matchCat && matchSt && matchTxt;
+            });
+
+            if (filtered.length === 0) {
+                box.innerHTML = `<div class="empty-state">ບໍ່ມີລາຍການຕິດໜີ້ໃນໝວດນີ້</div>`;
+                return;
+            }
+
+            box.innerHTML = filtered.map(d => {
+                const paid = d.paid || 0;
+                const rem = d.amount - paid;
+                const settled = rem <= 0;
+                const pct = Math.min(100, Math.round((paid / d.amount) * 100));
+
+                const catBadge = d.category === 'game'
+                    ? `<span class="tag-chip tag-teal">🎮 ຕິດໜີ້ເຕີມເກມ</span>`
+                    : `<span class="tag-chip tag-neutral">📱 ຕິດໜີ້ເຕີມບັດ</span>`;
+
+                return `
+                <div class="item-card ${settled ? 'is-settled' : ''}">
+                    <div class="item-top">
+                        <div>
+                            ${catBadge}
+                            ${settled ? `<span class="tag-chip tag-teal">✓ ຈ່າຍແລ້ວ</span>` : ''}
+                            <div class="item-name">${escapeHtml(d.name)}</div>
+                            ${d.phone ? `<div class="item-phone">📞 ${escapeHtml(d.phone)}</div>` : ''}
+                        </div>
+                        <div class="item-stat">
+                            <small>${settled ? 'ຍອດຕິດໜີ້ເດີມ' : 'ຄ້າງຊຳລະ'}</small>
+                            <strong style="color:${settled ? 'var(--teal)' : 'var(--danger)'};">${formatKip(settled ? d.amount : rem)}</strong>
+                        </div>
+                    </div>
+
+                    ${paid > 0 ? `
+                        <div class="progress-panel">
+                            <div class="progress-meta">
+                                <span>ຈ່າຍແລ້ວ ${formatKip(paid)} (${pct}%)</span>
+                                <span>ຍອດເດີມ ${formatKip(d.amount)}</span>
+                            </div>
+                            <div class="progress-rail">
+                                <div class="progress-bar complete" style="width:${pct}%"></div>
+                            </div>
+                        </div>
+                    ` : ''}
+
+                    ${d.note ? `<div class="remark-box">📝 ${escapeHtml(d.note)}</div>` : ''}
+
+                    <div class="item-footer">
+                        <span class="item-date">${formatStamp(d.createdAt)}</span>
+                        <div class="btn-group">
+                            ${!settled ? `
+                                <button class="act-btn primary" onclick="openPayModal('${d.id}')">💰 ຈ່າຍໜີ້</button>
+                                <button class="act-btn" onclick="copyDebtReminder('${d.id}')">📋 ທວງໜີ້</button>
+                            ` : ''}
+                            <button class="act-btn danger" onclick="deleteDebtRecord('${d.id}')">🗑️ ລຶບ</button>
+                        </div>
+                    </div>
+                </div>
+                `;
+            }).join('');
+        }
+
+        function openPayModal(id) {
+            const d = debtRecords.find(x => x.id === id);
+            if (!d) return;
+            const rem = d.amount - (d.paid || 0);
+            document.getElementById('pay-record-id').value = d.id;
+            document.getElementById('pay-cust-name').textContent = d.name;
+            document.getElementById('pay-cust-rem').textContent = formatKip(rem);
+            document.getElementById('pay-amount-val').value = '';
+            document.getElementById('pay-amount-val').max = rem;
+            showModal('modal-pay');
+        }
+
+        function setPayFull() {
+            const id = document.getElementById('pay-record-id').value;
+            const d = debtRecords.find(x => x.id === id);
+            if (!d) return;
+            d.paid = d.amount;
+            persistAll();
+            hideModal('modal-pay');
+            renderDebtList();
+            showToast('✓ ຈ່າຍໜີ້ຄົບຈຳນວນແລ້ວ');
+        }
+
+        function confirmPayDebt(e) {
+            e.preventDefault();
+            const id = document.getElementById('pay-record-id').value;
+            const amt = parseInt(document.getElementById('pay-amount-val').value, 10);
+            const d = debtRecords.find(x => x.id === id);
+            if (!d || isNaN(amt) || amt <= 0) return;
+
+            const rem = d.amount - (d.paid || 0);
+            d.paid = (d.paid || 0) + Math.min(amt, rem);
+            persistAll();
+            hideModal('modal-pay');
+            renderDebtList();
+            showToast('💰 ບັນທຶກການຈ່າຍໜີ້ແລ້ວ');
+        }
+
+        function copyDebtReminder(id) {
+            const d = debtRecords.find(x => x.id === id);
+            if (!d) return;
+            const rem = d.amount - (d.paid || 0);
+            const txt = `ສະບາຍດີ ${d.name}, ແຈ້ງຍອດຄ້າງຊຳລະ (${d.note || 'ຄ່າບໍລິການ'}) ຈຳນວນ ${formatKip(rem)}. ຂອບໃຈຫຼາຍໆ 🙏`;
+            copyToClipboard(txt);
+            showToast('📋 ຄັດລອກຂໍ້ຄວາມທວງໜີ້ແລ້ວ');
+        }
+
+        function deleteDebtRecord(id) {
+            askConfirm('ລຶບລາຍການຕິດໜີ້ນີ້?', 'ລາຍການຈະຖືກລຶບອອກຈາກເຄື່ອງ.', function() {
+                debtRecords = debtRecords.filter(x => x.id !== id);
+                persistAll();
+                renderDebtList();
+                showToast('🗑️ ລຶບລາຍການແລ້ວ');
+            });
+        }
+
+        // =====================================================================
+        // LOYALTY POINTS LIST VIEW (CLEAN LIST — NO ADD FORM INSIDE)
+        // =====================================================================
+        function renderPointsList() {
+            const query = document.getElementById('pts-search').value.toLowerCase().trim();
+            const goalFilter = document.getElementById('pts-goal-filter').value;
+            const box = document.getElementById('pts-list-container');
+
+            let sumPts = 0, memberCount = 0;
+            loyaltyRecords.forEach(c => {
+                const p = c.points || {};
+                if (currentPtsCategory === 'all') {
+                    sumPts += getTotalPoints(c);
+                    memberCount++;
+                } else {
+                    const val = p[currentPtsCategory] || 0;
+                    if (val > 0) {
+                        sumPts += val;
+                        memberCount++;
+                    }
+                }
+            });
+
+            const pLabelMap = {
+                lottery: 'ຄະແນນສະສົມຊື້ເລກ 🎟️',
+                ltc5: 'ຄະແນນເຕີມບັດ ຫຼັກ 5 🔴',
+                unitel9: 'ຄະແນນເຕີມບັດ ຫຼັກ 9 🟠',
+                tplus7: 'ຄະແນນເຕີມບັດ ຫຼັກ 7 🟡',
+                all: 'ຄະແນນສະສົມລວມທັງໝົດ'
+            };
+            document.getElementById('pts-banner-label').textContent = pLabelMap[currentPtsCategory];
+            document.getElementById('pts-banner-total').textContent = `${sumPts.toLocaleString()} ແຕ້ມ`;
+            document.getElementById('pts-banner-count').textContent = `${memberCount} ຄົນ`;
+
+            const rows = loyaltyRecords.filter(c => {
+                const matchTxt = !query || c.name.toLowerCase().includes(query) || (c.phone && c.phone.includes(query));
+                if (!matchTxt) return false;
+                if (goalFilter === 'reached' && !isGoalReached(c)) return false;
+                if (currentPtsCategory === 'all') return true;
+                return (c.points && (c.points[currentPtsCategory] || 0) > 0);
+            });
+
+            if (rows.length === 0) {
+                box.innerHTML = `<div class="empty-state">ບໍ່ມີລາຍຊື່ລູກຄ້າໃນໝວດນີ້</div>`;
+                return;
+            }
+
+            box.innerHTML = rows.map(c => {
+                const p = c.points || { lottery: 0, ltc5: 0, unitel9: 0, tplus7: 0 };
+                const totalPts = getTotalPoints(c);
+                const goal = getCustomerGoal(c);
+                const hit = totalPts >= goal;
+                const pct = Math.min(100, Math.round((totalPts / goal) * 100));
+
+                const catKey = currentPtsCategory !== 'all' ? currentPtsCategory : 'lottery';
+                const displayPts = currentPtsCategory !== 'all' ? (p[currentPtsCategory] || 0) : totalPts;
+                const badgeObj = currentPtsCategory !== 'all' ? CATEGORY_META[currentPtsCategory] : { icon: '⭐', label: 'ລວມທຸກໝວດ' };
+
+                return `
+                <div class="item-card ${hit ? 'is-ready' : ''}">
+                    <div class="item-top">
+                        <div>
+                            <span class="tag-chip tag-amber">${badgeObj.icon} ${badgeObj.label}</span>
+                            ${hit ? `<span class="tag-chip tag-teal">🔔 ຄົບເປົ້າ</span>` : ''}
+                            <div class="item-name">${escapeHtml(c.name)}</div>
+                            ${c.phone ? `<div class="item-phone">📞 ${escapeHtml(c.phone)}</div>` : ''}
+                        </div>
+                        <div class="item-stat">
+                            <small>ຄະແນນ / ເປົ້າ</small>
+                            <strong style="color:${hit ? 'var(--teal)' : 'var(--amber-dark)'};">${displayPts} / ${goal} ແຕ້ມ</strong>
+                        </div>
+                    </div>
+
+                    <div class="progress-panel">
+                        <div class="progress-meta">
+                            <span>ລວມທຸກໝວດ: ${totalPts} / ${goal} ແຕ້ມ</span>
+                            <span>${pct}%</span>
+                        </div>
+                        <div class="progress-rail">
+                            <div class="progress-bar ${hit ? 'complete' : ''}" style="width:${pct}%"></div>
+                        </div>
+                    </div>
+
+                    ${c.note ? `<div class="remark-box">📝 ${escapeHtml(c.note)}</div>` : ''}
+
+                    <div class="item-footer">
+                        <div class="btn-group">
+                            <button class="act-btn" onclick="openGoalModal('${c.id}')">🎯 ປ່ຽນເປົ້າ</button>
+                            <button class="act-btn danger" onclick="deleteLoyaltyRecord('${c.id}')">🗑️ ລຶບ</button>
+                        </div>
+                        <div class="btn-group">
+                            <button class="act-btn primary" onclick="quickPlusOne('${c.id}', '${catKey}')">+1 ແຕ້ມ</button>
+                            <button class="act-btn accent" onclick="openRedeemModal('${c.id}', '${catKey}')">🎁 ແລກແຕ້ມ</button>
+                        </div>
+                    </div>
+                </div>
+                `;
+            }).join('');
+        }
+
+        function quickPlusOne(custId, catKey) {
+            const c = loyaltyRecords.find(x => x.id === custId);
+            if (!c) return;
+            const prevReached = isGoalReached(c);
+            c.points[catKey] = (c.points[catKey] || 0) + 1;
+            c.updatedAt = new Date().toISOString();
+            persistAll();
+            renderPointsList();
+
+            if (!prevReached && isGoalReached(c)) {
+                showToast(`🔔 ${c.name} ຄົບເປົ້າ ${getCustomerGoal(c)} ແຕ້ມແລ້ວ!`);
+            } else {
+                showToast(`+1 ແຕ້ມ (${CATEGORY_META[catKey].short}) ໃຫ້ ${c.name}`);
+            }
+        }
+
+        function openGoalModal(custId) {
+            const c = loyaltyRecords.find(x => x.id === custId);
+            if (!c) return;
+            document.getElementById('target-cust-id').value = c.id;
+            document.getElementById('target-cust-name').textContent = c.name;
+            document.getElementById('target-cust-cur').textContent = `${getTotalPoints(c)} ແຕ້ມ`;
+            document.getElementById('target-input-val').value = getCustomerGoal(c);
+            showModal('modal-target');
+        }
+
+        function confirmUpdateTarget(e) {
+            e.preventDefault();
+            const id = document.getElementById('target-cust-id').value;
+            const goal = parseInt(document.getElementById('target-input-val').value, 10);
+            const c = loyaltyRecords.find(x => x.id === id);
+            if (!c || isNaN(goal) || goal < 1) return;
+
+            c.targetPoints = goal;
+            persistAll();
+            hideModal('modal-target');
+
+            if (!document.getElementById('view-alerts').classList.contains('hidden')) {
+                renderAlertsList();
+            } else if (!document.getElementById('view-points').classList.contains('hidden')) {
+                renderPointsList();
+            }
+            showToast(`🎯 ກຳນົດເປົ້າຂອງ ${c.name} ເປັນ ${goal} ແຕ້ມແລ້ວ`);
+        }
+
+        function openRedeemModal(custId, catKey) {
+            const c = loyaltyRecords.find(x => x.id === custId);
+            if (!c) return;
+            document.getElementById('redeem-cust-id').value = c.id;
+            document.getElementById('redeem-cust-name').textContent = c.name;
+            document.getElementById('redeem-qty-val').value = '';
+            document.getElementById('redeem-note-val').value = '';
+
+            const sel = document.getElementById('redeem-cat-select');
+            sel.innerHTML = Object.keys(CATEGORY_META).map(k => {
+                const avail = c.points[k] || 0;
+                return `<option value="${k}" ${k === catKey ? 'selected' : ''}>${CATEGORY_META[k].icon} ${CATEGORY_META[k].label} (${avail} ແຕ້ມ)</option>`;
+            }).join('');
+
+            showModal('modal-redeem');
+        }
+
+        function confirmRedeemPoints(e) {
+            e.preventDefault();
+            const id = document.getElementById('redeem-cust-id').value;
+            const cat = document.getElementById('redeem-cat-select').value;
+            const qty = parseInt(document.getElementById('redeem-qty-val').value, 10);
+            const c = loyaltyRecords.find(x => x.id === id);
+            if (!c || isNaN(qty) || qty <= 0) return;
+
+            const avail = c.points[cat] || 0;
+            if (avail < qty) {
+                showToast(`⚠️ ຄະແນນບໍ່ພໍ (ມີ ${avail} ແຕ້ມ)`);
+                return;
+            }
+
+            c.points[cat] -= qty;
+            c.updatedAt = new Date().toISOString();
+            persistAll();
+            hideModal('modal-redeem');
+
+            if (!document.getElementById('view-alerts').classList.contains('hidden')) {
+                renderAlertsList();
+            } else if (!document.getElementById('view-points').classList.contains('hidden')) {
+                renderPointsList();
+            }
+            showToast(`🎁 ແລກແຕ້ມ -${qty} ສຳເລັດ`);
+        }
+
+        function deleteLoyaltyRecord(id) {
+            askConfirm('ລຶບລູກຄ້ານີ້ອອກຈາກລະບົບແຕ້ມ?', 'ຄະແນນສະສົມຈະຖືກລຶບ.', function() {
+                loyaltyRecords = loyaltyRecords.filter(x => x.id !== id);
+                persistAll();
+                renderPointsList();
+                showToast('🗑️ ລຶບຂໍ້ມູນລູກຄ້າແລ້ວ');
+            });
+        }
+
+        // =====================================================================
+        // DEDICATED RECORD VIEW HANDLERS
+        // =====================================================================
+        function switchRecordMode(mode) {
+            const btnDebt = document.getElementById('mode-btn-debt');
+            const btnPts = document.getElementById('mode-btn-pts');
+            const pDebt = document.getElementById('panel-form-debt');
+            const pPts = document.getElementById('panel-form-pts');
+
+            if (mode === 'debt') {
+                btnDebt.classList.add('active');
+                btnPts.classList.remove('active');
+                pDebt.classList.remove('hidden');
+                pPts.classList.add('hidden');
+            } else {
+                btnPts.classList.add('active');
+                btnDebt.classList.remove('active');
+                pPts.classList.remove('hidden');
+                pDebt.classList.add('hidden');
+            }
+        }
+
+        function addNumberToField(inputId, inc) {
+            const el = document.getElementById(inputId);
+            el.value = (parseInt(el.value || '0', 10)) + inc;
+        }
+
+        function fillCustomerDatalist() {
+            const dl = document.getElementById('customer-suggestions');
+            dl.innerHTML = loyaltyRecords.map(c => `<option value="${escapeHtml(c.name)}">`).join('');
+        }
+
+        function handleAddDebt(e) {
+            e.preventDefault();
+            const name = document.getElementById('inp-d-name').value.trim();
+            const phone = document.getElementById('inp-d-phone').value.trim();
+            const category = document.querySelector('input[name="dType"]:checked').value;
+            const amount = parseInt(document.getElementById('inp-d-amount').value, 10);
+            const note = document.getElementById('inp-d-note').value.trim();
+
+            if (!name || isNaN(amount) || amount <= 0) return;
+
+            debtRecords.unshift({
+                id: 'd_' + Date.now(),
+                category,
+                name,
+                phone,
+                amount,
+                paid: 0,
+                note,
+                createdAt: new Date().toISOString()
+            });
+
+            persistAll();
+            document.getElementById('inp-d-name').value = '';
+            document.getElementById('inp-d-phone').value = '';
+            document.getElementById('inp-d-amount').value = '';
+            document.getElementById('inp-d-note').value = '';
+
+            showToast('✓ ບັນທຶກຄົນຕິດໜີ້ສຳເລັດ');
+            navigateTo('home');
+        }
+
+        function handleAddPoints(e) {
+            e.preventDefault();
+            const name = document.getElementById('inp-p-name').value.trim();
+            const phone = document.getElementById('inp-p-phone').value.trim();
+            const cat = document.querySelector('input[name="pCat"]:checked').value;
+            const qty = parseInt(document.getElementById('inp-p-qty').value, 10);
+            const targetVal = parseInt(document.getElementById('inp-p-target').value, 10);
+            const note = document.getElementById('inp-p-note').value.trim();
+
+            if (!name || isNaN(qty) || qty <= 0) return;
+
+            const normPhone = phone.replace(/\s+/g, '');
+            let cust = loyaltyRecords.find(c =>
+                (normPhone && c.phone && c.phone.replace(/\s+/g, '') === normPhone) ||
+                (c.name.toLowerCase() === name.toLowerCase())
+            );
+
+            if (!cust) {
+                cust = {
+                    id: 'l_' + Date.now(),
+                    name,
+                    phone,
+                    targetPoints: (!isNaN(targetVal) && targetVal > 0) ? targetVal : 20,
+                    points: { lottery: 0, ltc5: 0, unitel9: 0, tplus7: 0 },
+                    note,
+                    updatedAt: new Date().toISOString()
+                };
+                loyaltyRecords.unshift(cust);
+            } else {
+                if (!cust.phone && phone) cust.phone = phone;
+                if (!isNaN(targetVal) && targetVal > 0) cust.targetPoints = targetVal;
+                if (note) cust.note = note;
+            }
+
+            cust.points[cat] = (cust.points[cat] || 0) + qty;
+            cust.updatedAt = new Date().toISOString();
+
+            persistAll();
+            document.getElementById('inp-p-name').value = '';
+            document.getElementById('inp-p-phone').value = '';
+            document.getElementById('inp-p-qty').value = '';
+            document.getElementById('inp-p-target').value = '';
+            document.getElementById('inp-p-note').value = '';
+
+            if (isGoalReached(cust)) {
+                showToast(`🔔 ${cust.name} ຄົບເປົ້າ ${getCustomerGoal(cust)} ແຕ້ມແລ້ວ!`);
+            } else {
+                showToast(`⭐ ເພີ່ມ +${qty} ແຕ້ມໃຫ້ ${cust.name} ແລ້ວ`);
+            }
+            navigateTo('home');
+        }
+
+        // =====================================================================
+        // BACKUP & RESTORE
+        // =====================================================================
+        function exportBackupJson() {
+            const payload = {
+                exportedAt: new Date().toISOString(),
+                debts: debtRecords,
+                loyalty: loyaltyRecords
+            };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `mint-ledger-backup-${new Date().toISOString().slice(0, 10)}.json`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+            showToast('⬇️ ດາວໂຫຼດໄຟລ໌ສຳຮອງແລ້ວ');
+        }
+
+        function importBackupJson(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(ev) {
+                try {
+                    const parsed = JSON.parse(ev.target.result);
+                    if (Array.isArray(parsed.debts) && Array.isArray(parsed.loyalty)) {
+                        debtRecords = parsed.debts;
+                        loyaltyRecords = parsed.loyalty;
+                        persistAll();
+                        showToast('⬆️ ນຳເຂົ້າຂໍ້ມູນສຳເລັດ');
+                        navigateTo('home');
+                    } else {
+                        showToast('⚠️ ໂຄງສ້າງໄຟລ໌ບໍ່ຖືກຕ້ອງ');
+                    }
+                } catch (err) {
+                    showToast('⚠️ ບໍ່ສາມາດອ່ານໄຟລ໌ໄດ້');
+                }
+            };
+            reader.readAsText(file);
+            e.target.value = '';
+        }
+
+        function confirmResetAll() {
+            askConfirm('ລ້າງຂໍ້ມູນທັງໝົດ?', 'ຂໍ້ມູນຕິດໜີ້ ແລະ ຄະແນນສະສົມທັງໝົດຈະຖືກລຶບ.', function() {
+                debtRecords = [];
+                loyaltyRecords = [];
+                persistAll();
+                showToast('✨ ລ້າງຂໍ້ມູນສຳເລັດ');
+                navigateTo('home');
+            });
+        }
+
+        // =====================================================================
+        // UTILITIES
+        // =====================================================================
+        function showModal(id) {
+            document.getElementById(id).classList.remove('hidden');
+        }
+
+        function hideModal(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
+
+        function askConfirm(title, desc, onConfirm) {
+            document.getElementById('confirm-title').textContent = title;
+            document.getElementById('confirm-desc').textContent = desc;
+            document.getElementById('confirm-yes-btn').onclick = function() {
+                hideModal('modal-confirm');
+                onConfirm();
+            };
+            showModal('modal-confirm');
+        }
+
+        function showToast(msg) {
+            const bar = document.getElementById('toast-bar');
+            bar.textContent = msg;
+            bar.classList.remove('hidden');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => bar.classList.add('hidden'), 2600);
+        }
+
+        function formatKip(num) {
+            return Number(num || 0).toLocaleString('en-US') + ' ກີບ';
+        }
+
+        function formatStamp(iso) {
+            const d = new Date(iso);
+            const dd = String(d.getDate()).padStart(2, '0');
+            const mm = String(d.getMonth() + 1).padStart(2, '0');
+            const yy = d.getFullYear();
+            const hh = String(d.getHours()).padStart(2, '0');
+            const mi = String(d.getMinutes()).padStart(2, '0');
+            return `${dd}/${mm}/${yy} ${hh}:${mi}`;
+        }
+
+        function copyToClipboard(text) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); } catch (e) {}
+            document.body.removeChild(ta);
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return str.replace(/[&<>'"]/g, ch => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                "'": '&#39;',
+                '"': '&quot;'
+            }[ch]));
+        }
+    </script>
+</body>
+</html>
